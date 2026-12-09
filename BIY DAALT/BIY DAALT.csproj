@@ -6,6 +6,7 @@
     <RootNamespace>BIY_DAALT</RootNamespace>
     <Nullable>disable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>baatar.ico</ApplicationIcon>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationHighDpiMode>DpiUnawareGdiScaled</ApplicationHighDpiMode>
     <ForceDesignerDpiUnaware>true</ForceDesignerDpiUnaware>

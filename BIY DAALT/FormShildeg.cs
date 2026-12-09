@@ -2,16 +2,19 @@
 
 namespace BIY_DAALT
 {
-    // 7-р цонх: ШИЛДГҮҮД
+    // 8-р цонх: ШИЛДГҮҮД
     public partial class FormShildeg : Form
     {
         public FormShildeg()
         {
             InitializeComponent();
+            Dizain.Tohiruulah(this, "dev_tsonh.png", true);
         }
 
         private void FormShildeg_Load(object sender, EventArgs e)
         {
+            picTsom.Image = Dizain.Zurag("tsom.png", 48);
+
             // Хамгийн өндөр оноотой 10 тоглогч
             dgvShildeg.DataSource = DB.Unsh(@"
                 SELECT TOP 10
@@ -23,6 +26,14 @@ namespace BIY_DAALT
                        (SELECT COUNT(*) FROM Tulaan t WHERE t.TogloogchId = v.Id AND t.Yalsan = 1) AS [Ялалт]
                 FROM vTogloogch v
                 ORDER BY v.Onoo DESC");
+
+            // Эхний 3 байрыг алт, мөнгө, хүрлээр ялгана
+            Color[] ungu = { Color.Gold, Color.Silver, Color.Orange };
+            for (int i = 0; i < 3 && i < dgvShildeg.Rows.Count; i++)
+            {
+                dgvShildeg.Rows[i].DefaultCellStyle.ForeColor = ungu[i];
+                dgvShildeg.Rows[i].DefaultCellStyle.SelectionForeColor = ungu[i];
+            }
 
             // Миний сүүлийн 10 тулаан
             dgvTulaan.DataSource = DB.Unsh(@"

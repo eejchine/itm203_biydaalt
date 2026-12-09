@@ -3,17 +3,19 @@ using Microsoft.Data.SqlClient;
 
 namespace BIY_DAALT
 {
-    // 5-р цонх: ДЭЛГҮҮР
+    // 6-р цонх: ДЭЛГҮҮР
     public partial class FormDelguur : Form
     {
         public FormDelguur()
         {
             InitializeComponent();
+            Dizain.Tohiruulah(this, "dev_tsonh.png", true);
         }
 
         private void FormDelguur_Load(object sender, EventArgs e)
         {
-            lblAlt.Text = "Алт: " + Togloogch.Alt;
+            picAlt.Image = Dizain.Zurag("zoos.png", 48);
+            lblAlt.Text = Togloogch.Alt.ToString();
 
             DataTable t = DB.Unsh("SELECT * FROM Zevseg ORDER BY Id");
             foreach (DataRow r in t.Rows)
@@ -23,7 +25,7 @@ namespace BIY_DAALT
                 if (turul == "Хуяг") nemegdel = "Хамгаалалт +";
                 if (turul == "Эм") nemegdel = "Амь +";
 
-                Button kart = Tuslah.Kart(r["Zurag"].ToString(),
+                Button kart = Dizain.Kart(r["Zurag"].ToString(),
                     r["Ner"] + "\n\n" + nemegdel + r["Huch"] + "\nҮнэ: " + r["Une"] + " алт");
                 kart.Tag = r;                 // аль бараа гэдгийг картад хадгална
                 kart.Click += Kart_Click;
@@ -44,16 +46,15 @@ namespace BIY_DAALT
 
             if (bgaa.Rows.Count > 0 && r["Turul"].ToString() != "Эм")
             {
-                MessageBox.Show("Энэ танд аль хэдийн байна.");
+                Dizain.Medegdel(r["Ner"].ToString(), "Энэ танд аль хэдийн байна.", r["Zurag"].ToString());
                 return;
             }
             if (Togloogch.Alt < une)
             {
-                MessageBox.Show("Таны алт хүрэлцэхгүй байна.");
+                Dizain.Medegdel("Алт хүрэлцэхгүй", "Мангас ялж алт цуглуулаарай.", "zoos.png");
                 return;
             }
-            if (MessageBox.Show(r["Ner"] + " авах уу?", "Дэлгүүр", MessageBoxButtons.YesNo) == DialogResult.No)
-                return;
+            if (!Dizain.Asuult(r["Ner"].ToString(), une + " алтаар авах уу?", r["Zurag"].ToString())) return;
 
             // Алтыг хасна
             DB.Hiih("UPDATE Togloogch SET Alt = Alt - @une WHERE Id = @id",
@@ -70,8 +71,8 @@ namespace BIY_DAALT
                     new SqlParameter("@zevseg", r["Id"]));
 
             Togloogch.Shinechleh();
-            lblAlt.Text = "Алт: " + Togloogch.Alt;
-            MessageBox.Show(r["Ner"] + " цүнхэнд орлоо!");
+            lblAlt.Text = Togloogch.Alt.ToString();
+            Dizain.Medegdel("Худалдаж авлаа!", r["Ner"] + " цүнхэнд орлоо.", r["Zurag"].ToString());
         }
     }
 }

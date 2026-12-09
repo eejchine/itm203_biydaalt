@@ -9,20 +9,23 @@ namespace BIY_DAALT
         public Form1()
         {
             InitializeComponent();
+            Dizain.Tohiruulah(this, "dev_undsen.png", false);
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            picLogo.Image = Tuslah.Zurag("selem3.png");
+            picDaichin.Image = Dizain.Zurag("daichin.png", 128);
+            picHarvaach.Image = Dizain.Zurag("harvaach.png", 128);
+            picShidten.Image = Dizain.Zurag("shidten.png", 128);
 
             // SQL Server ажиллаж байгаа эсэхийг шалгана
             try
             {
                 DB.Unsh("SELECT TOP 1 Id FROM Togloogch");
             }
-            catch (SqlException ex)
+            catch (SqlException)
             {
-                MessageBox.Show("SQL Server-тэй холбогдож чадсангүй. BaatarDB.sql-ийг ажиллуулсан уу?\n\n" + ex.Message);
+                Dizain.Medegdel("SQL холбогдсонгүй", "SQL Server асаалттай эсэх, BaatarDB.sql-ийг\nажиллуулсан эсэхээ шалгана уу.", "anhaar.png");
                 btnNevtreh.Enabled = false;
                 btnBurtguuleh.Enabled = false;
             }
@@ -38,7 +41,7 @@ namespace BIY_DAALT
 
             if (t.Rows.Count == 0)
             {
-                MessageBox.Show("Нэр эсвэл нууц үг буруу байна.");
+                Dizain.Medegdel("Анхаар", "Нэр эсвэл нууц үг буруу байна.", "anhaar.png");
                 return;
             }
 
@@ -63,14 +66,14 @@ namespace BIY_DAALT
 
             if (ner == "" || txtNuuts.Text.Length < 4)
             {
-                MessageBox.Show("Нэрээ бичээд, 4-өөс дээш тэмдэгттэй нууц үг оруулна уу.");
+                Dizain.Medegdel("Анхаар", "Нэрээ бичээд, 4-өөс дээш тэмдэгттэй\nнууц үг оруулна уу.", "anhaar.png");
                 return;
             }
 
             DataTable t = DB.Unsh("SELECT Id FROM Togloogch WHERE Ner = @ner", new SqlParameter("@ner", ner));
             if (t.Rows.Count > 0)
             {
-                MessageBox.Show("Ийм нэртэй тоглогч байна. Өөр нэр сонгоно уу.");
+                Dizain.Medegdel("Анхаар", "Ийм нэртэй тоглогч байна.\nӨөр нэр сонгоно уу.", "anhaar.png");
                 return;
             }
 
@@ -78,7 +81,7 @@ namespace BIY_DAALT
                 new SqlParameter("@ner", ner),
                 new SqlParameter("@nuuts", txtNuuts.Text));
 
-            MessageBox.Show("Амжилттай бүртгэгдлээ! Одоо Нэвтрэх товчийг дарна уу.");
+            Dizain.Medegdel("Амжилттай!", "Та бүртгэгдлээ.\nОдоо Нэвтрэх товчийг дарна уу.", "od.png");
         }
     }
 }

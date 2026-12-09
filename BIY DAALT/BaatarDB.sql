@@ -39,7 +39,9 @@ CREATE TABLE Mangas (
     Hamgaalalt  INT NOT NULL,
     Alt         INT NOT NULL,
     Onoo        INT NOT NULL,
-    Zurag       NVARCHAR(50) NOT NULL
+    Zurag       NVARCHAR(50) NOT NULL,
+    Chadvar     NVARCHAR(20) NOT NULL DEFAULT N'',   -- тусгай чадварын нэр
+    Tailbar     NVARCHAR(80) NOT NULL DEFAULT N''    -- чадварын тайлбар
 );
 
 -- 4. Дэлгүүрийн бараа. Turul = Зэвсэг, Хуяг, Эм
@@ -94,13 +96,17 @@ INSERT INTO Baatar (Ner, Ami, Dovtolgoo, Hamgaalalt, Zurag) VALUES
 (N'Харваач', 100, 17, 4, N'harvaach.png'),
 (N'Шидтэн',   85, 21, 2, N'shidten.png');
 
-INSERT INTO Mangas (Ner, Tuvshin, Ami, Dovtolgoo, Hamgaalalt, Alt, Onoo, Zurag) VALUES
-(N'Ногоон салст',       1,  50, 14,  0,  15,  20, N'salst.png'),
-(N'Сарьсан багваахай',  2,  80, 22,  2,  25,  30, N'bagvaahai.png'),
-(N'Араг яс',            3, 120, 30,  4,  40,  45, N'aragyas.png'),
-(N'Улаан чөтгөр',       5, 180, 36,  8,  70,  70, N'chutgur.png'),
-(N'Мөсөн аварга',       7, 260, 45, 14, 120, 100, N'avarga.png'),
-(N'Галт луу',          10, 450, 62, 20, 300, 200, N'luu.png');
+INSERT INTO Mangas (Ner, Tuvshin, Ami, Dovtolgoo, Hamgaalalt, Alt, Onoo, Zurag, Chadvar, Tailbar) VALUES
+(N'Ногоон салст',       1,  70, 22,  0,  20,  20, N'salst.png',     N'Сэргэх',       N'Хүчээ цуглуулахдаа амиа нөхдөг.'),
+(N'Сарьсан багваахай',  2,  95, 31,  2,  30,  30, N'bagvaahai.png', N'Цус сорох',    N'Таныг цохихдоо амиа нөхдөг. Хамгаалбал сорж чадахгүй.'),
+(N'Араг яс',            3, 120, 37,  4,  50,  45, N'aragyas.png',   N'Амилах',       N'Үхсэний дараа нэг удаа дахин амилдаг.'),
+(N'Улаан чөтгөр',       5, 210, 44,  8,  90,  70, N'chutgur.png',   N'Шатаах',       N'Таныг цохиод 2 ээлж шатаадаг. Хамгаалбал шатахгүй.'),
+(N'Мөсөн аварга',       7, 300, 54, 14, 150, 100, N'avarga.png',    N'Хөлдөөх',      N'Хүчтэй довтолгоо нь таныг нэг ээлж хөлдөөдөг.'),
+(N'Галт луу',          10, 480, 69, 20, 400, 200, N'luu.png',       N'Галт амьсгал', N'Хүчтэй довтолгоо нь 3 дахин их хохиролтой.'),
+(N'Хорт аалз',          4, 175, 43,  6,  70,  55, N'aalz.png',      N'Тор шидэх',    N'Торондоо орооход хэмжүүр илүү хурдан гүйдэг.'),
+(N'Хар сүнс',           6, 235, 51, 10, 120,  85, N'suns.png',      N'Бүдгэрэх',     N'Бүдгэрч, таны цохилтоос заримдаа мултардаг.'),
+(N'Нэг нүдэт аварга',   8, 340, 58, 16, 200, 130, N'negnudet.png',  N'Уурлах',       N'Амь нь хагасаас багасвал уурлаж, илүү хүчтэй цохидог.'),
+(N'Эрлэг хаан',        12, 560, 72, 24, 800, 300, N'erleg.png',     N'Хар шид',      N'Бамбайг нэвт цохидог тул хамгаалалт сул үйлчилнэ.');
 
 INSERT INTO Zevseg (Ner, Turul, Huch, Une, Zurag) VALUES
 (N'Модон сэлэм',  N'Зэвсэг',  4,  50, N'selem1.png'),

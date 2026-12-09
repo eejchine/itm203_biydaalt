@@ -9,6 +9,7 @@ namespace BIY_DAALT
         public FormBaatar()
         {
             InitializeComponent();
+            Dizain.Tohiruulah(this, "dev_tsonh.png", true);
         }
 
         private void FormBaatar_Load(object sender, EventArgs e)
@@ -18,7 +19,7 @@ namespace BIY_DAALT
             // Баатар бүрт нэг карт үүсгэнэ
             foreach (DataRow r in t.Rows)
             {
-                Button kart = Tuslah.Kart(r["Zurag"].ToString(),
+                Button kart = Dizain.Kart(r["Zurag"].ToString(),
                     r["Ner"] + "\n\nАмь: " + r["Ami"] +
                     "\nДовтолгоо: " + r["Dovtolgoo"] +
                     "\nХамгаалалт: " + r["Hamgaalalt"]);
@@ -32,8 +33,7 @@ namespace BIY_DAALT
         {
             DataRow r = (DataRow)((Button)sender).Tag;
 
-            if (MessageBox.Show(r["Ner"] + " баатрыг сонгох уу?", "Баатар", MessageBoxButtons.YesNo) == DialogResult.No)
-                return;
+            if (!Dizain.Asuult(r["Ner"].ToString(), "Энэ баатрыг сонгох уу?", r["Zurag"].ToString())) return;
 
             DB.Hiih("UPDATE Togloogch SET BaatarId = @baatar WHERE Id = @id",
                 new SqlParameter("@baatar", r["Id"]),

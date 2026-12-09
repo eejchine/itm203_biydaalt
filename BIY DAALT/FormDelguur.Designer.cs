@@ -29,59 +29,74 @@
         private void InitializeComponent()
         {
             lblGarchig = new Label();
+            picAlt = new PictureBox();
             lblAlt = new Label();
             flpBaraa = new FlowLayoutPanel();
+            ((System.ComponentModel.ISupportInitialize)picAlt).BeginInit();
             SuspendLayout();
             // 
             // lblGarchig
             // 
             lblGarchig.BackColor = Color.Transparent;
-            lblGarchig.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            lblGarchig.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             lblGarchig.ForeColor = Color.FromArgb(255, 200, 60);
-            lblGarchig.Location = new Point(28, 15);
+            lblGarchig.Location = new Point(38, 48);
             lblGarchig.Name = "lblGarchig";
-            lblGarchig.Size = new Size(400, 45);
+            lblGarchig.Size = new Size(400, 48);
             lblGarchig.TabIndex = 0;
             lblGarchig.Text = "ДЭЛГҮҮР";
             lblGarchig.TextAlign = ContentAlignment.MiddleLeft;
             // 
+            // picAlt
+            // 
+            picAlt.BackColor = Color.Transparent;
+            picAlt.Location = new Point(792, 48);
+            picAlt.Name = "picAlt";
+            picAlt.Size = new Size(48, 48);
+            picAlt.SizeMode = PictureBoxSizeMode.Zoom;
+            picAlt.TabIndex = 1;
+            picAlt.TabStop = false;
+            // 
             // lblAlt
             // 
             lblAlt.BackColor = Color.Transparent;
-            lblAlt.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            lblAlt.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             lblAlt.ForeColor = Color.FromArgb(255, 200, 60);
-            lblAlt.Location = new Point(530, 15);
+            lblAlt.Location = new Point(590, 48);
             lblAlt.Name = "lblAlt";
-            lblAlt.Size = new Size(300, 45);
-            lblAlt.TabIndex = 1;
-            lblAlt.Text = "Алт";
+            lblAlt.Size = new Size(200, 48);
+            lblAlt.TabIndex = 2;
+            lblAlt.Text = "0";
             lblAlt.TextAlign = ContentAlignment.MiddleRight;
             // 
             // flpBaraa
             // 
             flpBaraa.AutoScroll = true;
-            flpBaraa.BackColor = Color.FromArgb(28, 25, 44);
-            flpBaraa.Location = new Point(28, 75);
+            flpBaraa.BackColor = Color.Transparent;
+            flpBaraa.Location = new Point(38, 108);
             flpBaraa.Name = "flpBaraa";
-            flpBaraa.Size = new Size(820, 470);
-            flpBaraa.TabIndex = 2;
+            flpBaraa.Size = new Size(830, 468);
+            flpBaraa.TabIndex = 3;
             // 
             // FormDelguur
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(28, 25, 44);
-            ClientSize = new Size(860, 560);
+            BackColor = Color.FromArgb(20, 16, 36);
+            ClientSize = new Size(880, 590);
             Controls.Add(lblGarchig);
+            Controls.Add(picAlt);
             Controls.Add(lblAlt);
             Controls.Add(flpBaraa);
+            DoubleBuffered = true;
             Font = new Font("Segoe UI", 10F);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
+            FormBorderStyle = FormBorderStyle.None;
             MaximizeBox = false;
             Name = "FormDelguur";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Дэлгүүр";
             Load += FormDelguur_Load;
+            ((System.ComponentModel.ISupportInitialize)picAlt).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -89,6 +104,7 @@
         #endregion
 
         private Label lblGarchig;
+        private PictureBox picAlt;
         private Label lblAlt;
         private FlowLayoutPanel flpBaraa;
     }

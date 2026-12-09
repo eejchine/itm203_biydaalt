@@ -3,12 +3,13 @@ using Microsoft.Data.SqlClient;
 
 namespace BIY_DAALT
 {
-    // 6-р цонх: ЦҮНХ
+    // 7-р цонх: ЦҮНХ
     public partial class FormTsunh : Form
     {
         public FormTsunh()
         {
             InitializeComponent();
+            Dizain.Tohiruulah(this, "dev_tsonh.png", true);
         }
 
         private void FormTsunh_Load(object sender, EventArgs e)
@@ -32,7 +33,7 @@ namespace BIY_DAALT
             foreach (DataRow r in t.Rows)
             {
                 string bichig = r["Ner"] + "\n\nХүч: +" + r["Huch"] + "\nТоо: " + r["Too"];
-                Button kart = Tuslah.Kart(r["Zurag"].ToString(), bichig);
+                Button kart = Dizain.Kart(r["Zurag"].ToString(), bichig);
 
                 // Өмссөн зүйл ногоон өнгөтэй
                 if ((bool)r["Omsson"])
@@ -54,7 +55,7 @@ namespace BIY_DAALT
 
             if (r["Turul"].ToString() == "Эм")
             {
-                MessageBox.Show("Эмийг тулааны үед ууна.");
+                Dizain.Medegdel(r["Ner"].ToString(), "Эмийг тулааны үед ууна.", r["Zurag"].ToString());
                 return;
             }
 

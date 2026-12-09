@@ -36,11 +36,11 @@
             // lblGarchig
             // 
             lblGarchig.BackColor = Color.Transparent;
-            lblGarchig.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
+            lblGarchig.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             lblGarchig.ForeColor = Color.FromArgb(255, 200, 60);
-            lblGarchig.Location = new Point(0, 15);
+            lblGarchig.Location = new Point(0, 48);
             lblGarchig.Name = "lblGarchig";
-            lblGarchig.Size = new Size(670, 45);
+            lblGarchig.Size = new Size(680, 45);
             lblGarchig.TabIndex = 0;
             lblGarchig.Text = "БААТРАА СОНГО";
             lblGarchig.TextAlign = ContentAlignment.MiddleCenter;
@@ -50,9 +50,9 @@
             lblTailbar.BackColor = Color.Transparent;
             lblTailbar.Font = new Font("Segoe UI", 10F);
             lblTailbar.ForeColor = Color.FromArgb(180, 175, 200);
-            lblTailbar.Location = new Point(0, 60);
+            lblTailbar.Location = new Point(0, 94);
             lblTailbar.Name = "lblTailbar";
-            lblTailbar.Size = new Size(670, 25);
+            lblTailbar.Size = new Size(680, 25);
             lblTailbar.TabIndex = 1;
             lblTailbar.Text = "Дараа нь солих боломжгүй тул сайн бодоорой!";
             lblTailbar.TextAlign = ContentAlignment.MiddleCenter;
@@ -60,8 +60,8 @@
             // flpBaatar
             // 
             flpBaatar.AutoScroll = true;
-            flpBaatar.BackColor = Color.FromArgb(28, 25, 44);
-            flpBaatar.Location = new Point(32, 105);
+            flpBaatar.BackColor = Color.Transparent;
+            flpBaatar.Location = new Point(38, 136);
             flpBaatar.Name = "flpBaatar";
             flpBaatar.Size = new Size(620, 240);
             flpBaatar.TabIndex = 2;
@@ -70,13 +70,14 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(28, 25, 44);
-            ClientSize = new Size(670, 370);
+            BackColor = Color.FromArgb(20, 16, 36);
+            ClientSize = new Size(680, 400);
             Controls.Add(lblGarchig);
             Controls.Add(lblTailbar);
             Controls.Add(flpBaatar);
+            DoubleBuffered = true;
             Font = new Font("Segoe UI", 10F);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
+            FormBorderStyle = FormBorderStyle.None;
             MaximizeBox = false;
             Name = "FormBaatar";
             StartPosition = FormStartPosition.CenterScreen;

@@ -6,11 +6,17 @@
         public FormUndsen()
         {
             InitializeComponent();
+            Dizain.Tohiruulah(this, "dev_undsen.png", false);
         }
 
         private void FormUndsen_Load(object sender, EventArgs e)
         {
-            picBaatar.Image = Tuslah.Zurag(Togloogch.Zurag);
+            picBaatar.Image = Dizain.Zurag(Togloogch.Zurag);
+            btnTulaan.Image = Dizain.Zurag("selem3.png", 64);
+            btnDelguur.Image = Dizain.Zurag("zoos.png", 48);
+            btnTsunh.Image = Dizain.Zurag("tsunh.png", 48);
+            btnShildeg.Image = Dizain.Zurag("tsom.png", 48);
+            btnGarah.Image = Dizain.Zurag("haalga.png", 48);
             Haruulah();
         }
 
@@ -34,7 +40,7 @@
 
         private void btnTulaan_Click(object sender, EventArgs e)
         {
-            new FormTulaan().ShowDialog();
+            new FormMangas().ShowDialog();
             Haruulah();
         }
 
@@ -57,7 +63,8 @@
 
         private void btnGarah_Click(object sender, EventArgs e)
         {
-            Close();
+            if (Dizain.Asuult("Гарах уу?", "Таны алт, оноо, зэвсэг бүгд хадгалагдсан.", "haalga.png"))
+                Close();
         }
     }
 }
